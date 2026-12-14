@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hội đồng nhân dân xã Sa Loong</title>
+<style>
+:root{--red:#b3141b;--red-d:#8a0f14;--gold:#f5c518;--blue:#0b4a8b;--bg:#f3f4f6;--line:#d9dce1;--text:#1f2937;--muted:#6b7280}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Segoe UI",Roboto,sans-serif;font-size:15px;color:var(--text);background:var(--bg);line-height:1.5}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1200px;margin:0 auto;padding:0 12px}
+/* Topbar */
+.topbar{background:#7a0c10;color:#fde8e8;font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;padding:5px 12px;gap:10px;flex-wrap:wrap}
+/* Banner */
+.banner{background:linear-gradient(90deg,var(--red-d) 0%,var(--red) 45%,#d4282f 100%);color:#fff;position:relative;overflow:hidden}
+.banner:after{content:"";position:absolute;right:-60px;top:-60px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,24,.25),transparent 65%)}
+.banner .wrap{display:flex;align-items:center;gap:18px;padding:18px 12px;position:relative;z-index:1}
+.emblem{width:92px;height:92px;flex:none;border-radius:50%;background:radial-gradient(circle,#e1262d 55%,var(--gold) 56%,var(--gold) 62%,#c41a20 63%);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.emblem svg{width:46px;height:46px}
+.banner .t1{font-size:15px;letter-spacing:.5px;text-transform:uppercase;color:#ffe9a8}
+.banner .t2{font-size:30px;font-weight:700;text-transform:uppercase;line-height:1.2;text-shadow:0 2px 3px rgba(0,0,0,.35);color:var(--gold)}
+.banner .t3{font-size:14px;font-style:italic;opacity:.9}
+/* Nav */
+nav{background:var(--blue);position:sticky;top:0;z-index:20;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+nav ul{list-style:none;margin:0;padding:0}
+nav>.wrap>ul{display:flex;flex-wrap:wrap}
+nav li{position:relative}
+nav>.wrap>ul>li>a{display:block;color:#fff;padding:12px 14px;font-weight:700;font-size:14px;text-transform:uppercase}
+nav>.wrap>ul>li>a:hover,nav>.wrap>ul>li>a.active{background:var(--red);text-decoration:none}
+nav li ul{display:none;position:absolute;left:0;top:100%;background:#fff;min-width:240px;box-shadow:0 6px 16px rgba(0,0,0,.18);border-top:3px solid var(--red)}
+nav li:hover>ul{display:block}
+nav li ul a{display:block;padding:9px 14px;color:var(--text);border-bottom:1px solid #eee}
+nav li ul a:hover{background:#fdf1f1;color:var(--red);text-decoration:none}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:22px;padding:8px 12px;cursor:pointer}
+/* Ticker */
+.ticker{background:#fff;border-bottom:1px solid var(--line)}
+.ticker .wrap{display:flex;align-items:center;gap:10px;padding:7px 12px;overflow:hidden}
+.ticker b{background:var(--red);color:#fff;padding:2px 10px;font-size:13px;white-space:nowrap}
+.ticker marquee{font-size:14px}
+/* Layout */
+main .wrap{display:grid;grid-template-columns:1fr 300px;gap:20px;padding-top:18px;padding-bottom:30px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:10px}
+.panel{background:#fff;border:1px solid var(--line);margin-bottom:18px}
+.panel-h{border-bottom:2px solid var(--red);display:flex;align-items:center;justify-content:space-between}
+.panel-h h2,.panel-h h3{margin:0;background:var(--red);color:#fff;font-size:15px;text-transform:uppercase;padding:8px 16px;position:relative}
+.panel-h h2:after,.panel-h h3:after{content:"";position:absolute;right:-18px;top:0;border-left:18px solid var(--red);border-top:19px solid transparent;border-bottom:19px solid transparent}
+.panel-b{padding:14px 16px}
+/* Search */
+.search{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#f8f9fb;border:1px solid var(--line);padding:12px;margin-bottom:14px}
+.search label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+.search input,.search select{width:100%;padding:7px 8px;border:1px solid #c5c9d0;font-size:14px;font-family:inherit}
+.search .kw{grid-column:span 2}
+.search .btns{display:flex;gap:8px;align-items:flex-end}
+.btn{white-space:nowrap;background:var(--blue);color:#fff;border:0;padding:8px 14px;cursor:pointer;font-size:14px;font-weight:700}
+.btn.sec{background:#6b7280}.btn:hover{opacity:.9}
+/* Table */
+table.docs{width:100%;border-collapse:collapse;font-size:14px}
+table.docs th{background:#e9eef6;color:var(--blue);text-align:left;padding:9px 8px;border:1px solid var(--line);white-space:nowrap}
+table.docs td{padding:9px 8px;border:1px solid var(--line);vertical-align:top}
+table.docs tr:nth-child(even) td{background:#fafbfc}
+table.docs tr:hover td{background:#fff7e0}
+.code{font-weight:700;color:var(--red);white-space:nowrap}
+.dl{display:inline-block;background:var(--red);color:#fff;font-size:12px;padding:2px 8px;border-radius:2px;white-space:nowrap}
+.dl:hover{text-decoration:none;opacity:.85}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:9px;background:#e6f4ea;color:#166534;margin-left:4px}
+.tag.ex{background:#fde8e8;color:#991b1b}
+.result-info{font-size:13px;color:var(--muted);margin-bottom:8px}
+.pager{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.pager button{border:1px solid var(--line);background:#fff;padding:5px 11px;cursor:pointer}
+.pager button.on{background:var(--red);color:#fff;border-color:var(--red)}
+/* Sidebar */
+.side ul{list-style:none;margin:0;padding:0}
+.side li{border-bottom:1px dashed var(--line)}
+.side li a{display:block;padding:8px 2px 8px 16px;position:relative;color:var(--text)}
+.side li a:before{content:"›";position:absolute;left:3px;color:var(--red);font-weight:700}
+.side li a:hover{color:var(--red)}
+.leader{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.avatar{width:48px;height:58px;background:#e5e7eb;display:grid;place-items:center;color:#9ca3af;font-size:22px;flex:none}
+.leader small{color:var(--muted);display:block}
+.quick a{display:block;background:linear-gradient(90deg,var(--blue),#1564b3);color:#fff;padding:12px 14px;margin-bottom:8px;font-weight:700;font-size:14px;border-left:5px solid var(--gold)}
+.quick a:hover{text-decoration:none;opacity:.92}
+.cal{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.cal .d{background:var(--red);color:#fff;text-align:center;min-width:50px;padding:3px;font-size:12px;line-height:1.2}
+.cal .d b{display:block;font-size:20px}
+/* News cards */
+.news{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border:1px solid var(--line);background:#fff}
+.card .img{height:130px;background:linear-gradient(135deg,#fde2e2,#dbe7f6);display:grid;place-items:center;color:var(--red);font-weight:700;font-size:13px;text-align:center;padding:10px}
+.card .c{padding:10px 12px}.card h4{margin:0 0 4px;font-size:15px}.card p{margin:0;font-size:13px;color:var(--muted)}
+.prose p{margin:0 0 10px;text-align:justify}
+.prose h3{color:var(--red);margin:16px 0 8px;font-size:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form input,.form textarea,.form select{width:100%;padding:8px;border:1px solid #c5c9d0;font-family:inherit;font-size:14px;margin-bottom:10px}
+.note{background:#fff8e1;border-left:4px solid var(--gold);padding:8px 12px;font-size:13px;margin-bottom:12px}
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+.modal.open{display:flex}
+.modal .box{background:#fff;max-width:720px;width:100%;max-height:90vh;overflow:auto;border-top:4px solid var(--red)}
+.modal .box h3{margin:0;padding:12px 16px;background:#f8f9fb;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.modal .box h3 button{border:0;background:none;font-size:20px;cursor:pointer}
+.modal table{width:100%;border-collapse:collapse}
+.modal td{padding:8px 16px;border-bottom:1px solid #eee;vertical-align:top}
+.modal td:first-child{width:160px;color:var(--muted);font-weight:700}
+/* Footer */
+footer{background:#1f2937;color:#d1d5db;border-top:4px solid var(--red);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding:24px 12px}
+footer h4{color:#fff;margin:0 0 8px;text-transform:uppercase;font-size:15px}
+footer a{color:#d1d5db}
+.copy{background:#111827;text-align:center;font-size:12px;padding:8px;color:#9ca3af}
+@media(max-width:900px){
+ main .wrap{grid-template-columns:1fr}
+ footer .wrap{grid-template-columns:1fr}
+ .search{grid-template-columns:1fr 1fr}.search .kw{grid-column:span 2}
+ .news,.grid2{grid-template-columns:1fr}
+ .banner .t2{font-size:22px}.emblem{width:70px;height:70px}
+ .menu-btn{display:block}
+ nav>.wrap>ul{display:none;flex-direction:column}
+ nav>.wrap>ul.show{display:flex}
+ nav li ul{position:static;box-shadow:none;display:block;background:#0d3f75;border:0}
+ nav li ul a{color:#dbe7f6;border-color:#164f8c;padding-left:28px}
+ table.docs .hide-m{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span id="today"></span>
+  <span>Đường dây nóng: <b>0260.xxx.xxxx</b> · Email: hdnd.saloong@quangngai.gov.vn</span>
+</div></div>
+
+<header class="banner"><div class="wrap">
+  <div class="emblem" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path fill="#f5c518" d="M12 1.8l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9l7.1-.6z"/></svg>
+  </div>
+  <div>
+    <div class="t1">Trang thông tin điện tử</div>
+    <div class="t2">Hội đồng nhân dân xã Sa Loong</div>
+    <div class="t3">Tỉnh Quảng Ngãi</div>
+  </div>
+</div></header>
+
+<nav><div class="wrap">
+  <button class="menu-btn" onclick="document.querySelector('nav>.wrap>ul').classList.toggle('show')">☰ MENU</button>
+  <ul>
+    <li><a href="#home" data-p="home">Trang chủ</a></li>
+    <li><a href="#gioi-thieu" data-p="gioi-thieu">Giới thiệu</a>
+      <ul>
+        <li><a href="#gioi-thieu">Chức năng, nhiệm vụ</a></li>
+        <li><a href="#to-chuc">Thường trực HĐND</a></li>
+        <li><a href="#to-chuc">Các Ban của HĐND</a></li>
+        <li><a href="#dai-bieu">Danh sách đại biểu</a></li>
+      </ul></li>
+    <li><a href="#ky-hop" data-p="ky-hop">Kỳ họp</a></li>
+    <li><a href="#nghi-quyet" data-p="nghi-quyet">Văn bản</a>
+      <ul>
+        <li><a href="#nghi-quyet">Nghị quyết HĐND xã</a></li>
+        <li><a href="#nghi-quyet?loai=Kế hoạch">Kế hoạch</a></li>
+        <li><a href="#nghi-quyet?loai=Thông báo">Thông báo</a></li>
+        <li><a href="#nghi-quyet?loai=Báo cáo">Báo cáo</a></li>
+      </ul></li>
+    <li><a href="#giam-sat" data-p="giam-sat">Giám sát</a></li>
+    <li><a href="#cu-tri" data-p="cu-tri">Tiếp xúc cử tri</a>
+      <ul>
+        <li><a href="#cu-tri">Lịch tiếp xúc cử tri</a></li>
+        <li><a href="#cu-tri">Trả lời kiến nghị cử tri</a></li>
+        <li><a href="#lien-he">Gửi ý kiến, kiến nghị</a></li>
+      </ul></li>
+    <li><a href="#lien-he" data-p="lien-he">Liên hệ</a></li>
+  </ul>
+</div></nav>
+
+<div class="ticker"><div class="wrap">
+  <b>TIN MỚI</b>
+  <marquee scrollamount="4" id="ticker"></marquee>
+</div></div>
+
+<main><div class="wrap">
+  <section id="content"></section>
+  <aside class="side">
+    <div class="quick">
+      <a href="#nghi-quyet">📄 NGHỊ QUYẾT HĐND XÃ</a>
+      <a href="#ky-hop">🏛 TÀI LIỆU KỲ HỌP</a>
+      <a href="#lien-he">✉ GỬI Ý KIẾN CỬ TRI</a>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><h3>Thường trực HĐND</h3></div>
+      <div class="panel-b" id="leaders"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><h3>Lịch hoạt động</h3></div>
+      <div class="panel-b" id="calendar"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><h3>Văn bản mới</h3></div>
+      <div class="panel-b"><ul id="newdocs"></ul></div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><h3>Liên kết</h3></div>
+      <div class="panel-b"><ul>
+        <li><a href="https://quochoi.vn" target="_blank" rel="noopener">Cổng thông tin điện tử Quốc hội</a></li>
+        <li><a href="https://quangngai.gov.vn" target="_blank" rel="noopener">Cổng TTĐT tỉnh Quảng Ngãi</a></li>
+        <li><a href="https://dbnd.quangngai.gov.vn" target="_blank" rel="noopener">Đoàn ĐBQH và HĐND tỉnh Quảng Ngãi</a></li>
+        <li><a href="https://vbpl.vn" target="_blank" rel="noopener">CSDL quốc gia về văn bản pháp luật</a></li>
+      </ul></div>
+    </div>
+  </aside>
+</div></main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Hội đồng nhân dân xã Sa Loong</h4>
+      <div>Địa chỉ: Trụ sở HĐND - UBND xã Sa Loong, tỉnh Quảng Ngãi</div>
+      <div>Điện thoại: 0260.xxx.xxxx · Email: hdnd.saloong@quangngai.gov.vn</div>
+      <div>Chịu trách nhiệm nội dung: Thường trực HĐND xã Sa Loong</div>
+    </div>
+    <div>
+      <h4>Chuyên mục</h4>
+      <a href="#nghi-quyet">Nghị quyết HĐND xã</a><br>
+      <a href="#ky-hop">Kỳ họp</a><br>
+      <a href="#giam-sat">Hoạt động giám sát</a><br>
+      <a href="#cu-tri">Tiếp xúc cử tri</a>
+    </div>
+    <div>
+      <h4>Thống kê truy cập</h4>
+      Đang truy cập: <b id="online">12</b><br>
+      Tổng lượt truy cập: <b id="visits">—</b>
+    </div>
+  </div>
+  <div class="copy">© 2026 Hội đồng nhân dân xã Sa Loong. Ghi rõ nguồn khi phát hành lại thông tin từ trang này.</div>
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="box"><h3><span>Chi tiết văn bản</span><button onclick="closeModal()">×</button></h3><div id="modal-body"></div></div>
+</div>
+
+<script>
+/* ============================================================
+   DỮ LIỆU — chỉnh sửa tại đây.
+   Các văn bản dưới đây là DỮ LIỆU MẪU, cần thay bằng văn bản thật
+   (số ký hiệu, ngày ban hành, trích yếu, đường dẫn file PDF).
+   ============================================================ */
+const SITE = {
+  ticker: [
+    "Kỳ họp thường lệ cuối năm 2026 HĐND xã Sa Loong khóa I, nhiệm kỳ 2026-2031",
+    "Thường trực HĐND xã thông báo lịch tiếp công dân định kỳ tháng 12/2026",
+    "Kế hoạch tiếp xúc cử tri sau kỳ họp cuối năm 2026"
+  ],
+  leaders: [
+    {name:"[Họ và tên]", role:"Chủ tịch HĐND xã"},
+    {name:"[Họ và tên]", role:"Phó Chủ tịch HĐND xã"},
+    {name:"[Họ và tên]", role:"Trưởng Ban Pháp chế"},
+    {name:"[Họ và tên]", role:"Trưởng Ban Kinh tế - Xã hội"}
+  ],
+  calendar: [
+    {d:"18", m:"12/2026", t:"Kỳ họp thường lệ cuối năm 2026", p:"Hội trường xã"},
+    {d:"22", m:"12/2026", t:"Thường trực HĐND tiếp công dân định kỳ", p:"Trụ sở HĐND - UBND xã"},
+    {d:"26", m:"12/2026", t:"Tiếp xúc cử tri sau kỳ họp tại các thôn", p:"Các thôn trên địa bàn"}
+  ],
+  // loai: Nghị quyết | Kế hoạch | Thông báo | Báo cáo
+  docs: [
+    {so:"15/NQ-HĐND", ngay:"2026-12-18", loai:"Nghị quyết", linhvuc:"Kinh tế - Ngân sách", ky:"Kỳ họp thứ 4", trichyeu:"Về dự toán thu ngân sách nhà nước trên địa bàn, thu, chi ngân sách địa phương và phân bổ dự toán ngân sách xã năm 2027", nguoiky:"[Chủ tịch HĐND]", file:"#", hieuluc:true},
+    {so:"14/NQ-HĐND", ngay:"2026-12-18", loai:"Nghị quyết", linhvuc:"Kinh tế - Xã hội", ky:"Kỳ họp thứ 4", trichyeu:"Về nhiệm vụ phát triển kinh tế - xã hội, bảo đảm quốc phòng, an ninh năm 2027", nguoiky:"[Chủ tịch HĐND]", file:"#", hieuluc:true},
+    {so:"13/NQ-HĐND", ngay:"2026-12-18", loai:"Nghị quyết", linhvuc:"Tổ chức - Hoạt động", ky:"Kỳ họp thứ 4", trichyeu:"Về chương trình giám sát của Hội đồng nhân dân xã năm 2027", nguoiky:"[Chủ tịch HĐND]", file:"#", hieuluc:true},
+    {so:"12/NQ-HĐND", ngay:"2026-12-18", loai:"Nghị quyết", linhvuc:"Tổ chức - Hoạt động", ky:"Kỳ họp thứ 4", trichyeu:"Về lịch tổ chức các kỳ họp thường lệ của Hội đồng nhân dân xã năm 2027", nguoiky:"[Chủ tịch HĐND]", file:"#", hieuluc:true},
+    {so:"11/NQ-HĐND", ngay:"2026-12-18", loai:"Nghị quyết", linhvuc:"Đầu tư công", ky:"Kỳ họp thứ 4", trichyeu:"Về kế hoạch đầu tư công năm 2027 của xã Sa Loong", nguoiky:"[Chủ tịch HĐND]", file:"#", hieuluc:true},
+    {so:"10/NQ-HĐND", ngay:"2026-07-15", loai:"Nghị quyết", linhvuc:"Kinh tế - Ngân sách", ky:"Kỳ họp thứ 3", trichyeu:"Về phê chuẩn quyết toán ngân sách xã năm 2025", nguoiky:"[Chủ tịch HĐND]", file:"#", hieuluc:true},
+    {so:"09/NQ-HĐND", ngay:"2026-07-15", loai:"Nghị quyết", linhvuc:"Kinh tế - Xã hội", ky:"Kỳ họp thứ 3", trichyeu:"Về nhiệm vụ, giải pháp phát triển kinh tế - xã hội 6 tháng cuối năm 2026", nguoiky:"[Chủ tịch HĐND]", file:"#", hieuluc:false},
+    {so:"08/NQ-HĐND", ngay:"2026-07-15", loai:"Nghị quyết", linhvuc:"Tổ chức - Hoạt động", ky:"Kỳ họp thứ 3", trichyeu:"Về thành lập Đoàn giám sát chuyên đề năm 2026 của Hội đồng nhân dân xã", nguoiky:"[Chủ tịch HĐND]", file:"#", hieuluc:true},
+    {so:"07/NQ-HĐND", ngay:"2026-04-20", loai:"Nghị quyết", linhvuc:"Văn hóa - Xã hội", ky:"Kỳ họp chuyên đề", trichyeu:"Về chủ trương hỗ trợ bảo tồn, phát huy giá trị văn hóa truyền thống đồng bào dân tộc thiểu số trên địa bàn xã", nguoiky:"[Chủ tịch HĐND]", file:"#", hieuluc:true},
+    {so:"06/NQ-HĐND", ngay:"2026-04-20", loai:"Nghị quyết", linhvuc:"Đầu tư công", ky:"Kỳ họp chuyên đề", trichyeu:"Về điều chỉnh, bổ sung kế hoạch đầu tư công năm 2026", nguoiky:"[Chủ tịch HĐND]", file:"#", hieuluc:true},
+    {so:"05/NQ-HĐND", ngay:"2026-03-25", loai:"Nghị quyết", linhvuc:"Tổ chức - Hoạt động", ky:"Kỳ họp thứ nhất", trichyeu:"Về quy chế hoạt động của Hội đồng nhân dân xã Sa Loong khóa I, nhiệm kỳ 2026-2031", nguoiky:"[Chủ tịch HĐND]", file:"#", hieuluc:true},
+    {so:"04/NQ-HĐND", ngay:"2026-03-25", loai:"Nghị quyết", linhvuc:"Tổ chức - Hoạt động", ky:"Kỳ họp thứ nhất", trichyeu:"Về việc thành lập các Ban của Hội đồng nhân dân xã khóa I, nhiệm kỳ 2026-2031", nguoiky:"[Chủ tịch HĐND]", file:"#", hieuluc:true},
+    {so:"03/NQ-HĐND", ngay:"2026-03-25", loai:"Nghị quyết", linhvuc:"Tổ chức - Hoạt động", ky:"Kỳ họp thứ nhất", trichyeu:"Về việc bầu Chủ tịch Ủy ban nhân dân xã khóa I, nhiệm kỳ 2026-2031", nguoiky:"[Chủ tọa kỳ họp]", file:"#", hieuluc:true},
+    {so:"02/NQ-HĐND", ngay:"2026-03-25", loai:"Nghị quyết", linhvuc:"Tổ chức - Hoạt động", ky:"Kỳ họp thứ nhất", trichyeu:"Về việc bầu Phó Chủ tịch Hội đồng nhân dân xã khóa I, nhiệm kỳ 2026-2031", nguoiky:"[Chủ tọa kỳ họp]", file:"#", hieuluc:true},
+    {so:"01/NQ-HĐND", ngay:"2026-03-25", loai:"Nghị quyết", linhvuc:"Tổ chức - Hoạt động", ky:"Kỳ họp thứ nhất", trichyeu:"Về việc bầu Chủ tịch Hội đồng nhân dân xã khóa I, nhiệm kỳ 2026-2031", nguoiky:"[Chủ tọa kỳ họp]", file:"#", hieuluc:true},
+    {so:"25/KH-HĐND", ngay:"2026-12-05", loai:"Kế hoạch", linhvuc:"Tiếp xúc cử tri", ky:"", trichyeu:"Tổ chức tiếp xúc cử tri sau kỳ họp thường lệ cuối năm 2026", nguoiky:"[TM. Thường trực HĐND]", file:"#", hieuluc:true},
+    {so:"21/TB-HĐND", ngay:"2026-12-01", loai:"Thông báo", linhvuc:"Kỳ họp", ky:"Kỳ họp thứ 4", trichyeu:"Về thời gian, địa điểm và dự kiến nội dung kỳ họp thường lệ cuối năm 2026", nguoiky:"[TM. Thường trực HĐND]", file:"#", hieuluc:true},
+    {so:"30/BC-HĐND", ngay:"2026-11-28", loai:"Báo cáo", linhvuc:"Giám sát", ky:"Kỳ họp thứ 4", trichyeu:"Kết quả hoạt động của Thường trực HĐND, các Ban HĐND xã năm 2026; nhiệm vụ năm 2027", nguoiky:"[TM. Thường trực HĐND]", file:"#", hieuluc:true}
+  ],
+  sessions: [
+    {ten:"Kỳ họp thứ 4 (thường lệ cuối năm 2026)", ngay:"18/12/2026", nd:"Xem xét báo cáo kinh tế - xã hội năm 2026, quyết định dự toán ngân sách và kế hoạch đầu tư công năm 2027."},
+    {ten:"Kỳ họp thứ 3 (thường lệ giữa năm 2026)", ngay:"15/07/2026", nd:"Đánh giá tình hình 6 tháng đầu năm, phê chuẩn quyết toán ngân sách năm 2025."},
+    {ten:"Kỳ họp chuyên đề", ngay:"20/04/2026", nd:"Điều chỉnh kế hoạch đầu tư công và chính sách hỗ trợ văn hóa truyền thống."},
+    {ten:"Kỳ họp thứ nhất, khóa I", ngay:"25/03/2026", nd:"Bầu các chức danh của HĐND, UBND xã; thành lập các Ban của HĐND."}
+  ],
+  news: [
+    {t:"Thường trực HĐND xã giám sát việc thực hiện Chương trình mục tiêu quốc gia", d:"10/12/2026"},
+    {t:"Ban Kinh tế - Xã hội thẩm tra các báo cáo, dự thảo nghị quyết trình kỳ họp", d:"08/12/2026"},
+    {t:"Đại biểu HĐND xã tiếp xúc cử tri các thôn trước kỳ họp cuối năm", d:"02/12/2026"},
+    {t:"Hội nghị Thường trực HĐND với UBND, Ủy ban MTTQ Việt Nam xã", d:"25/11/2026"}
+  ]
+};
+
+/* ============================ HIỂN THỊ ============================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = d => { const [y,m,dd] = d.split("-"); return `${dd}/${m}/${y}`; };
+const docsSorted = () => [...SITE.docs].sort((a,b) => b.ngay.localeCompare(a.ngay) || b.so.localeCompare(a.so, "vi", {numeric:true}));
+
+function panel(title, body){ return `<div class="panel"><div class="panel-h"><h2>${title}</h2></div><div class="panel-b">${body}</div></div>`; }
+function crumb(t){ return `<div class="crumb"><a href="#home">Trang chủ</a> › ${t}</div>`; }
+
+function docRows(list){
+  return list.map((d,i) => `<tr>
+    <td class="code"><a href="javascript:void(0)" onclick="showDoc('${esc(d.so)}')">${esc(d.so)}</a></td>
+    <td style="white-space:nowrap">${fmt(d.ngay)}</td>
+    <td><a href="javascript:void(0)" onclick="showDoc('${esc(d.so)}')" style="color:inherit">${esc(d.trichyeu)}</a>
+      ${d.hieuluc ? '<span class="tag">Còn hiệu lực</span>' : '<span class="tag ex">Hết hiệu lực</span>'}</td>
+    <td class="hide-m">${esc(d.loai)}</td>
+    <td><a class="dl" href="${esc(d.file)}" target="_blank" rel="noopener">⬇ Tải về</a></td>
+  </tr>`).join("");
+}
+function docTable(list){
+  return `<table class="docs"><thead><tr><th>Số/Ký hiệu</th><th>Ngày ban hành</th><th>Trích yếu</th><th class="hide-m">Loại văn bản</th><th>File</th></tr></thead>
+  <tbody>${list.length ? docRows(list) : '<tr><td colspan="5" style="text-align:center;color:#6b7280">Không tìm thấy văn bản phù hợp.</td></tr>'}</tbody></table>`;
+}
+
+const PAGE_SIZE = 10;
+let state = {kw:"", loai:"", nam:"", linhvuc:"", page:1};
+
+function filterDocs(){
+  const kw = state.kw.trim().toLowerCase();
+  return docsSorted().filter(d =>
+    (!kw || (d.so+" "+d.trichyeu).toLowerCase().includes(kw)) &&
+    (!state.loai || d.loai === state.loai) &&
+    (!state.nam || d.ngay.startsWith(state.nam)) &&
+    (!state.linhvuc || d.linhvuc === state.linhvuc));
+}
+
+function renderDocsList(){
+  const all = filterDocs(), pages = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
+  state.page = Math.min(state.page, pages);
+  const slice = all.slice((state.page-1)*PAGE_SIZE, state.page*PAGE_SIZE);
+  $("#doc-results").innerHTML = `<div class="result-info">Tìm thấy <b>${all.length}</b> văn bản</div>${docTable(slice)}
+    <div class="pager">${pages>1 ? Array.from({length:pages},(_,i)=>`<button class="${i+1===state.page?'on':''}" onclick="state.page=${i+1};renderDocsList()">${i+1}</button>`).join("") : ""}</div>`;
+}
+
+function pageNghiQuyet(params){
+  if (params.loai !== undefined) state.loai = params.loai; else state.loai = "Nghị quyết";
+  state.page = 1;
+  const uniq = k => [...new Set(SITE.docs.map(d => k(d)))].filter(Boolean).sort();
+  const years = uniq(d => d.ngay.slice(0,4)).reverse();
+  const opt = (arr, sel) => arr.map(v => `<option ${v===sel?'selected':''}>${esc(v)}</option>`).join("");
+  const title = state.loai ? (state.loai === "Nghị quyết" ? "Nghị quyết HĐND xã" : state.loai) : "Văn bản";
+  return crumb(`Văn bản › ${title}`) + panel(title, `
+    <form class="search" onsubmit="event.preventDefault();applySearch()">
+      <div class="kw"><label>Từ khóa (số ký hiệu, trích yếu)</label><input id="f-kw" placeholder="Nhập từ khóa..." value="${esc(state.kw)}"></div>
+      <div><label>Loại văn bản</label><select id="f-loai"><option value="">-- Tất cả --</option>${opt(uniq(d=>d.loai), state.loai)}</select></div>
+      <div><label>Năm ban hành</label><select id="f-nam"><option value="">-- Tất cả --</option>${opt(years, state.nam)}</select></div>
+      <div><label>Lĩnh vực</label><select id="f-lv"><option value="">-- Tất cả --</option>${opt(uniq(d=>d.linhvuc), state.linhvuc)}</select></div>
+      <div class="btns"><button class="btn" type="submit">🔍 Tìm kiếm</button><button class="btn sec" type="button" onclick="resetSearch()">Làm mới</button></div>
+    </form>
+    <div id="doc-results"></div>`);
+}
+function applySearch(){
+  state = {kw:$("#f-kw").value, loai:$("#f-loai").value, nam:$("#f-nam").value, linhvuc:$("#f-lv").value, page:1};
+  renderDocsList();
+}
+function resetSearch(){
+  state = {kw:"", loai:"", nam:"", linhvuc:"", page:1};
+  ["#f-kw","#f-loai","#f-nam","#f-lv"].forEach(s => $(s).value = "");
+  renderDocsList();
+}
+
+function showDoc(so){
+  const d = SITE.docs.find(x => x.so === so); if(!d) return;
+  $("#modal-body").innerHTML = `<table>
+    <tr><td>Số/Ký hiệu</td><td><b>${esc(d.so)}</b></td></tr>
+    <tr><td>Loại văn bản</td><td>${esc(d.loai)}</td></tr>
+    <tr><td>Ngày ban hành</td><td>${fmt(d.ngay)}</td></tr>
+    <tr><td>Cơ quan ban hành</td><td>Hội đồng nhân dân xã Sa Loong</td></tr>
+    <tr><td>Lĩnh vực</td><td>${esc(d.linhvuc)}</td></tr>
+    ${d.ky ? `<tr><td>Kỳ họp</td><td>${esc(d.ky)}</td></tr>` : ""}
+    <tr><td>Trích yếu</td><td>${esc(d.trichyeu)}</td></tr>
+    <tr><td>Người ký</td><td>${esc(d.nguoiky)}</td></tr>
+    <tr><td>Tình trạng</td><td>${d.hieuluc ? "Còn hiệu lực" : "Hết hiệu lực"}</td></tr>
+    <tr><td>Tệp đính kèm</td><td><a class="dl" href="${esc(d.file)}" target="_blank" rel="noopener">⬇ Tải văn bản</a></td></tr>
+  </table>`;
+  $("#modal").classList.add("open");
+}
+function closeModal(){ $("#modal").classList.remove("open"); }
+
+const PAGES = {
+  "home": () => panel("Tin hoạt động", `<div class="news">${SITE.news.map(n=>`
+      <div class="card"><div class="img">HĐND XÃ SA LOONG<br>[Ảnh hoạt động]</div><div class="c"><h4><a href="javascript:void(0)">${esc(n.t)}</a></h4><p>${n.d}</p></div></div>`).join("")}</div>`)
+    + `<div class="panel"><div class="panel-h"><h2>Nghị quyết HĐND xã</h2><a href="#nghi-quyet" style="padding-right:12px;font-size:13px">Xem tất cả »</a></div><div class="panel-b">${docTable(docsSorted().filter(d=>d.loai==="Nghị quyết").slice(0,6))}</div></div>`
+    + panel("Kỳ họp HĐND", SITE.sessions.slice(0,2).map(s=>`<p><b>${esc(s.ten)}</b> — ${s.ngay}<br><span style="color:#6b7280">${esc(s.nd)}</span></p>`).join("")),
+
+  "gioi-thieu": () => crumb("Giới thiệu") + panel("Chức năng, nhiệm vụ", `<div class="prose">
+    <p>Hội đồng nhân dân xã Sa Loong là cơ quan quyền lực nhà nước ở địa phương, đại diện cho ý chí, nguyện vọng và quyền làm chủ của Nhân dân, do Nhân dân địa phương bầu ra, chịu trách nhiệm trước Nhân dân địa phương và cơ quan nhà nước cấp trên.</p>
+    <p>Hội đồng nhân dân xã quyết định các vấn đề của địa phương do luật định; giám sát việc tuân theo Hiến pháp và pháp luật ở địa phương và việc thực hiện nghị quyết của Hội đồng nhân dân.</p>
+    <h3>Nhiệm vụ, quyền hạn chủ yếu</h3>
+    <p>– Ban hành nghị quyết về những vấn đề thuộc nhiệm vụ, quyền hạn của HĐND xã.<br>
+    – Bầu, miễn nhiệm, bãi nhiệm các chức danh theo quy định của pháp luật; lấy phiếu tín nhiệm, bỏ phiếu tín nhiệm người giữ chức vụ do HĐND bầu.<br>
+    – Quyết định dự toán thu ngân sách nhà nước trên địa bàn, dự toán thu, chi ngân sách xã; phê chuẩn quyết toán ngân sách xã.<br>
+    – Quyết định kế hoạch phát triển kinh tế - xã hội, kế hoạch đầu tư công theo thẩm quyền.<br>
+    – Giám sát việc tuân theo Hiến pháp, pháp luật và nghị quyết của HĐND xã; giám sát hoạt động của Thường trực HĐND, UBND xã và các cơ quan liên quan.</p>
+    <div class="note">Nội dung này cần cập nhật theo Luật Tổ chức chính quyền địa phương hiện hành và quy chế hoạt động của HĐND xã.</div></div>`),
+
+  "to-chuc": () => crumb("Giới thiệu › Cơ cấu tổ chức") + panel("Thường trực HĐND xã", `<div class="grid2">${SITE.leaders.map(l=>`<div class="leader"><div class="avatar">👤</div><div><b>${esc(l.name)}</b><small>${esc(l.role)}</small></div></div>`).join("")}</div>`)
+    + panel("Các Ban của HĐND xã", `<p><b>Ban Pháp chế</b> — thẩm tra, giám sát lĩnh vực pháp luật, quốc phòng, an ninh, trật tự an toàn xã hội, xây dựng chính quyền.</p><p><b>Ban Kinh tế - Xã hội</b> — thẩm tra, giám sát lĩnh vực kinh tế, ngân sách, đô thị, giao thông, xây dựng, tài nguyên, môi trường, văn hóa, xã hội, dân tộc.</p>`),
+
+  "dai-bieu": () => crumb("Giới thiệu › Đại biểu") + panel("Danh sách đại biểu HĐND xã khóa I, nhiệm kỳ 2026-2031",
+    `<div class="note">Cập nhật danh sách đại biểu theo kết quả bầu cử. Mẫu bảng:</div>
+     <table class="docs"><thead><tr><th>STT</th><th>Họ và tên</th><th>Chức vụ, đơn vị công tác</th><th>Đơn vị bầu cử</th></tr></thead><tbody>
+     ${[1,2,3,4,5].map(i=>`<tr><td>${i}</td><td>[Họ và tên]</td><td>[Chức vụ]</td><td>Đơn vị bầu cử số ${Math.ceil(i/2)}</td></tr>`).join("")}</tbody></table>`),
+
+  "ky-hop": () => crumb("Kỳ họp") + panel("Các kỳ họp HĐND xã khóa I, nhiệm kỳ 2026-2031",
+    SITE.sessions.map(s=>{
+      const ds = SITE.docs.filter(d=>d.ky && s.ten.toLowerCase().startsWith(d.ky.toLowerCase()));
+      return `<div style="border-bottom:1px solid #e5e7eb;padding:10px 0"><h3 style="margin:0;color:#b3141b;font-size:16px">${esc(s.ten)}</h3>
+        <div style="font-size:13px;color:#6b7280">Ngày họp: ${s.ngay}</div><p style="margin:6px 0">${esc(s.nd)}</p>
+        ${ds.length ? `<details><summary style="cursor:pointer;color:#0b4a8b">Văn bản của kỳ họp (${ds.length})</summary>${docTable(ds)}</details>` : ""}</div>`;}).join("")),
+
+  "giam-sat": () => crumb("Giám sát") + panel("Hoạt động giám sát", `<div class="prose">
+    <p>Thường trực HĐND, các Ban và đại biểu HĐND xã thực hiện giám sát theo chương trình giám sát hằng năm do HĐND xã quyết định.</p>
+    <h3>Chương trình giám sát năm 2027</h3>
+    <table class="docs"><thead><tr><th>STT</th><th>Nội dung giám sát</th><th>Chủ thể</th><th>Thời gian</th></tr></thead><tbody>
+    <tr><td>1</td><td>[Nội dung giám sát chuyên đề]</td><td>HĐND xã</td><td>Quý II/2027</td></tr>
+    <tr><td>2</td><td>[Nội dung giám sát]</td><td>Thường trực HĐND</td><td>Quý III/2027</td></tr>
+    <tr><td>3</td><td>[Nội dung giám sát]</td><td>Ban Kinh tế - Xã hội</td><td>Quý II/2027</td></tr>
+    <tr><td>4</td><td>[Nội dung giám sát]</td><td>Ban Pháp chế</td><td>Quý III/2027</td></tr></tbody></table></div>`)
+    + panel("Báo cáo giám sát", docTable(docsSorted().filter(d=>d.linhvuc==="Giám sát"))),
+
+  "cu-tri": () => crumb("Tiếp xúc cử tri") + panel("Lịch tiếp xúc cử tri",
+    `<table class="docs"><thead><tr><th>Thời gian</th><th>Địa điểm</th><th>Tổ đại biểu</th></tr></thead><tbody>
+    <tr><td>26/12/2026, 08h00</td><td>Nhà văn hóa thôn [Tên thôn]</td><td>Tổ đại biểu số 1</td></tr>
+    <tr><td>26/12/2026, 14h00</td><td>Nhà văn hóa thôn [Tên thôn]</td><td>Tổ đại biểu số 2</td></tr>
+    <tr><td>27/12/2026, 08h00</td><td>Nhà văn hóa thôn [Tên thôn]</td><td>Tổ đại biểu số 3</td></tr></tbody></table>`)
+    + panel("Văn bản về tiếp xúc cử tri", docTable(docsSorted().filter(d=>d.linhvuc==="Tiếp xúc cử tri")))
+    + panel("Trả lời kiến nghị cử tri", `<div class="note">Đăng báo cáo tổng hợp ý kiến, kiến nghị của cử tri và văn bản trả lời của UBND xã tại đây.</div>`),
+
+  "lien-he": () => crumb("Liên hệ") + panel("Gửi ý kiến, kiến nghị đến HĐND xã", `
+    <div class="note">Biểu mẫu này đang ở dạng minh họa: cần kết nối với hộp thư hoặc máy chủ của xã trước khi đưa vào sử dụng.</div>
+    <form class="form" onsubmit="event.preventDefault();alert('Cảm ơn ông/bà đã gửi ý kiến. (Bản minh họa: chưa gửi đi đâu.)');this.reset()">
+      <div class="grid2"><input required placeholder="Họ và tên *"><input placeholder="Số điện thoại"></div>
+      <div class="grid2"><input type="email" placeholder="Email"><input placeholder="Địa chỉ (thôn)"></div>
+      <select><option>Lĩnh vực: Kinh tế - Xã hội</option><option>Pháp chế</option><option>Đất đai, môi trường</option><option>Khác</option></select>
+      <input required placeholder="Tiêu đề *"><textarea required rows="6" placeholder="Nội dung ý kiến, kiến nghị *"></textarea>
+      <button class="btn">Gửi ý kiến</button>
+    </form>`)
+};
+
+function route(){
+  const [p, q] = (location.hash.slice(1) || "home").split("?");
+  const params = Object.fromEntries(new URLSearchParams(q || ""));
+  const page = p === "nghi-quyet" ? "nghi-quyet" : (PAGES[p] ? p : "home");
+  $("#content").innerHTML = page === "nghi-quyet" ? pageNghiQuyet(params) : PAGES[page]();
+  if (page === "nghi-quyet") renderDocsList();
+  const top = {"to-chuc":"gioi-thieu","dai-bieu":"gioi-thieu"}[page] || page;
+  document.querySelectorAll("nav [data-p]").forEach(a => a.classList.toggle("active", a.dataset.p === top));
+  document.querySelector("nav>.wrap>ul").classList.remove("show");
+  window.scrollTo({top:0});
+}
+
+function initSidebar(){
+  const days = ["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"], n = new Date();
+  $("#today").textContent = `${days[n.getDay()]}, ngày ${n.getDate()}/${n.getMonth()+1}/${n.getFullYear()}`;
+  $("#ticker").textContent = SITE.ticker.join("   ★   ");
+  $("#leaders").innerHTML = SITE.leaders.slice(0,2).map(l=>`<div class="leader"><div class="avatar">👤</div><div><b>${esc(l.name)}</b><small>${esc(l.role)}</small></div></div>`).join("");
+  $("#calendar").innerHTML = SITE.calendar.map(c=>`<div class="cal"><div class="d"><b>${c.d}</b>${c.m}</div><div><b style="font-size:14px">${esc(c.t)}</b><br><small style="color:#6b7280">${esc(c.p)}</small></div></div>`).join("");
+  $("#newdocs").innerHTML = docsSorted().slice(0,5).map(d=>`<li><a href="javascript:void(0)" onclick="showDoc('${esc(d.so)}')"><b>${esc(d.so)}</b> — ${esc(d.trichyeu.slice(0,70))}${d.trichyeu.length>70?"…":""}</a></li>`).join("");
+  const v = (+localStorage.getItem("hdnd_visits") || 0) + 1; localStorage.setItem("hdnd_visits", v);
+  $("#visits").textContent = v.toLocaleString("vi-VN");
+}
+
+window.addEventListener("hashchange", route);
+document.addEventListener("keydown", e => e.key === "Escape" && closeModal());
+initSidebar(); route();
+</script>
+</body>
+</html>
